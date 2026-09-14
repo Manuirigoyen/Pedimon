@@ -367,14 +367,17 @@ header {
     }
 
     .logo {
-        order: 2;
-        margin: 0 auto 10px;
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        margin: 0;
         max-width: 160px;
     }
 
     .conteiner-header {
         flex-direction: column;
         margin-top: 60px;
+        order: 4;
     }
 
     .conteiner-atrapalos,
@@ -415,6 +418,8 @@ header {
 @media (max-width: 560px) {
     .logo {
         max-width: 120px;
+        top: 14px;
+        right: 12px;
     }
 
     header {
