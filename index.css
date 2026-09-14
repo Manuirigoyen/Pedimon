@@ -1,0 +1,493 @@
+@font-face 
+{
+    font-family: 'latoregular';
+    src: url("lato/Lato-Regular.ttf");
+}
+
+@font-face 
+{
+    font-family: 'latolight';
+    src: url("lato/Lato-Light.ttf");
+}
+
+@font-face 
+{
+    font-family: 'lato';
+    src: url("lato/Lato-Black.ttf");
+}
+
+@font-face 
+{
+    font-family: 'latothin';
+    src: url("lato/Lato-Thin.ttf");
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'latoregular';
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+nav {
+    width: 30%;
+}
+
+.list-navegacion {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 12px;
+}
+
+a {
+    text-decoration: none;
+    text-transform: uppercase;
+    color: blue;
+}
+
+header {
+    width: 100%;
+    background-color: #f7de82;
+    padding-bottom: 50px;
+    padding-top: 20px;
+    position: relative;
+}
+
+.logo {
+    max-width: 180px;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    z-index: 20;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: #0c4ea2;
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hamburger.is-active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.is-active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.conteiner-header {
+    width: 100%;
+    margin-top: 100px;
+    gap: 30px;
+}
+
+.conteiner-header img {
+    width: 30%;
+}
+
+.conteiner-atrapalos {
+    width: 50%;
+}
+
+.conteiner-atrapalos img {
+    width: 60%;
+}
+
+.conteiner-atrapalos p {
+    width: 60%;
+    font-size: 2.7em;
+    font-family: 'latolight';
+}
+
+.conteiner-atrapalos button {
+    width: 25%;
+    height: 55px;
+    color: white;
+    background-color: #0c4ea2;
+    border: 0;
+    outline: 0;
+    border-radius: 10px;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    font-family: 'lato';
+    min-width: 200px;
+}
+
+.flexbox-spacearound {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.seccion {
+    background-color: #0c4ea2;
+    padding: 100px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.seccion h2 {
+    margin: 0px;
+    padding: 0;
+    color: #f7de82;
+    font-family: 'latothin';
+    font-size: 3.2em;
+    text-transform: uppercase;
+}
+
+.seccion h4 {
+    margin: 20px 0px 0px 0px;
+    padding: 0;
+    color: white;
+    font-family: 'latothin';
+    font-size: 1.3em;
+}
+
+.container-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 70px;
+}
+
+.container-img-info {
+    width: 18%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+.container-img-info img {
+    width: 24%;
+}
+
+.container-img-info p {
+    color: white;
+    font-size: 1.3em;
+    width: 70%;
+    text-align: center;
+    font-family: 'latolight';
+}
+
+.botonatrapar:hover {
+    background-color: white;
+    color: blue;
+    cursor: pointer;
+}
+
+.link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.seccionlistapedis {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.seccionlistapedis h2 {
+    text-align: center;
+    font-family: 'latothin';
+    color: #0c4ea2;
+    font-size: 3em;
+    margin-top: 100px;
+}
+
+.containercards {
+    display: flex;
+    justify-content: space-between;
+    width: 50%;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    color: #0c4ea2;
+    position: relative;
+    width: 30%;
+    box-shadow: rgba(0, 0, 0, 0.3) 2px 0px 17px 2px;
+    margin: 20px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 10px;
+    border-radius: 20px;
+    transition: transform 150ms ease-in;
+    min-width: 150px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 80%;
+    transition: transform 150ms ease-in;
+}
+
+.card h3 {
+    color: #0c4ea2;
+    font-family: 'latolight';
+    font-size: 1.4em;
+}
+
+.card p {
+    font-family: 'lato';
+    font-size: 2em;
+}
+
+.card button {
+    width: 64%;
+    max-width: 100%;
+    height: 40px;
+    color: black;
+    background-color: #f7de82;
+    border: 0;
+    outline: 0;
+    border-radius: 10px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    font-family: 'latoregular';
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0 10px;
+}
+
+.card button:hover {
+    background-color: #0c4ea2;
+    cursor: pointer;
+    color: white;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card:hover .agotado {
+    transform: scale(1.02);
+}
+
+.agotado {
+    color: white;
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    width: calc(100% - 20px);
+    max-width: 100%;
+    background-color: red;
+    padding: 8px 10px;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: clamp(0.55rem, 1.5vw, 0.85rem);
+    line-height: 1.1;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
+    z-index: 1;
+}
+
+@media (max-width: 980px) {
+    header.flexbox-spacearound {
+        justify-content: flex-start;
+        align-items: stretch;
+        position: relative;
+        padding-top: 72px;
+    }
+
+    .main-nav {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+        order: 3;
+    }
+
+    .main-nav.nav-open {
+        max-height: 220px;
+    }
+
+    .list-navegacion {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 15px;
+    }
+
+    .hamburger {
+        display: flex;
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        order: 1;
+        z-index: 30;
+    }
+
+    .logo {
+        order: 2;
+        margin: 0 auto 10px;
+        max-width: 160px;
+    }
+
+    .conteiner-header {
+        flex-direction: column;
+        margin-top: 60px;
+    }
+
+    .conteiner-atrapalos,
+    .conteiner-header > img {
+        width: 100%;
+    }
+
+    .conteiner-atrapalos {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .conteiner-atrapalos p {
+        font-size: 2.1em;
+    }
+
+    .container-info {
+        gap: 30px;
+    }
+
+    .container-img-info {
+        width: 45%;
+    }
+
+    .containercards {
+        width: 80%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 560px) {
+    .logo {
+        max-width: 120px;
+    }
+
+    header {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 64px;
+    }
+
+    .hamburger {
+        width: 42px;
+        height: 42px;
+        top: 14px;
+        left: 12px;
+    }
+
+    .conteiner-atrapalos p {
+        font-size: 1.5em;
+        line-height: 1.3;
+        width: 100%;
+    }
+
+    .conteiner-atrapalos img {
+        width: min(100%, 260px);
+    }
+
+    .seccion {
+        padding: 80px 20px;
+    }
+
+    .seccion h2 {
+        font-size: 2.3em;
+        text-align: center;
+    }
+
+    .seccion h4 {
+        width: 90%;
+        text-align: center;
+    }
+
+    .container-img-info {
+        width: 100%;
+    }
+
+    .card {
+        width: 60%;
+        min-width: 0;
+        padding: 28px 12px;
+    }
+
+    .card h3 {
+        font-size: 1.1em;
+    }
+
+    .card p {
+        font-size: 1.5em;
+    }
+
+    .card button {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 46px;
+        font-size: 1em;
+        display: block;
+    }
+
+    .agotado {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: calc(100% - 24px);
+        padding: 8px 6px;
+        font-size: 0.4em !important;
+        top: 8px;
+    }
+}

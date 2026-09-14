@@ -1,0 +1,120 @@
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedimon</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header class="flexbox-spacearound">
+        <img src="pedimon-logo.png" alt="Pedimon logo" class="logo">
+
+        <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav">
+            <ul class="list-navegacion flexbox-spacearound">
+                <li><a href="." class="link">about</a></li>
+                <li><a href="." class="link">descriptions</a></li>
+                <li><a href="#lista_pedis" class="link">products</a></li>
+            </ul>
+        </nav>
+
+        <div class="conteiner-header flexbox-spacearound">
+            <div class="conteiner-atrapalos">
+                <img src="pedimon-text.png" alt="textopedimon">
+                <p>Busca tu Pokémon favorito y disfrutá de los beneficios de tener un bicho de estos en tu casa! Hay
+                como cinco millones para coleccionar!</p>
+                <button class="botonatrapar">Los quiero atrapar</button>
+
+        </div>
+            <img src="pikachu-hero.png" alt="pikachu">
+
+        </div>
+    </header>
+       
+    <section class="seccion">
+
+        <h2>No te quedes sin tu pedido</h2>
+        <h4>Dale perri, no te podes quedar sin tu Pokemon! Mira lo facil que es...</h4>
+        <div>
+            <div class="container-info">
+                <div class="container-img-info">
+                    <img src="info-icon-1.png" alt="Elegís el Pédi que vos querés de la lista de acá abajo (si hay...)">
+                    <p>Elegís el Pédi que vos querés de la lista de acá abajo (si hay...)</p>
+                </div>
+                <div class="container-img-info">
+                    <img src="info-icon-2.png" alt="Lo agregás al carrito de la camada tuvo que haber metido en algún lado...">
+                    <p>Lo agregás al carrito de la camada tuvo que haber metido en algún lado...</p>
+                </div>
+                <div class="container-img-info">
+                    <img src="info-icon-3.png" alt="Le das al boton de comprar y LISTO! Ya tenés tus Pédis en casa muy pronto">
+                    <p>Le das al boton de comprar y LISTO! Ya tenés tus Pédis en casa muy pronto</p>
+            </div>
+                
+        </div>
+
+    </section>
+
+    <section class="seccionlistapedis" id="lista_pedis">   <!-- linea 16 y 56 unidas por un id, para que al apretar en products me vaya al section donde estan los pedis -->
+        <h2>Aca va la lista de pedis</h2>
+        <div class="containercards">
+            <div class="card">
+                <p class="agotado">AGOTADO</p>
+                <img src="squirtle.png" alt="squietle">
+                <h3>SQUIRTLE</h3>
+                <p>$700</p>
+                <button>Comprar</button>
+            </div>
+            <div class="card">
+                <img src="balbasaur.png" alt="bulbasaur">
+                <h3>BULBASAUR</h3>
+                <p>$500</p>
+                <button>Comprar</button>
+            </div>
+            <div class="card">
+                <img src="balbasaur.png" alt="bulbasaur">
+                <h3>BULBASAUR</h3>
+                <p>$500</p>
+                <button>Comprar</button>
+            </div>
+            <div class="card">
+                <img src="squirtle.png" alt="squietle">
+                <h3>SQUIRTLE</h3>
+                <p>$700</p>
+                <button>Comprar</button>
+            </div>
+            <div class="card">
+                <img src="balbasaur.png" alt="bulbasaur">
+                <h3>BULBASAUR</h3>
+                <p>$500</p>
+                <button>Comprar</button>
+            </div>
+            <div class="card">
+                <img src="squirtle.png" alt="squietle">
+                <h3>SQUIRTLE</h3>
+                <p>$700</p>
+                <button>Comprar</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const mainNav = document.querySelector('.main-nav');
+
+        if (hamburger && mainNav) {
+            hamburger.addEventListener('click', () => {
+                const isOpen = mainNav.classList.toggle('nav-open');
+                hamburger.classList.toggle('is-active', isOpen);
+                hamburger.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
+    </script>
+  
+</body>
+</html>
