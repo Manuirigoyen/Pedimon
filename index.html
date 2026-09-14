@@ -17,7 +17,7 @@
 
         <nav class="main-nav">
             <ul class="list-navegacion flexbox-spacearound">
-                <li><a href="." class="link">about</a></li>
+                <li><a href="#about" class="link">about</a></li>
                 <li><a href="." class="link">descriptions</a></li>
                 <li><a href="#lista_pedis" class="link">products</a></li>
             </ul>
@@ -36,7 +36,7 @@
         </div>
     </header>
        
-    <section class="seccion">
+    <section class="seccion" id="about">
 
         <h2>No te quedes sin tu pedido</h2>
         <h4>Dale perri, no te podes quedar sin tu Pokemon! Mira lo facil que es...</h4>
@@ -103,6 +103,54 @@
         </div>
     </section>
 
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="pedimon-logo.png" alt="Pedimon logo" class="footer-logo">
+                <p>Encontrá, atrapá y recibí a tu Pokémon favorito directo en la puerta de tu casa. Hay como cinco millones para coleccionar!</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="#about" class="link">About</a></li>
+                    <li><a href="." class="link">Descriptions</a></li>
+                    <li><a href="#lista_pedis" class="link">Products</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Pédis destacados</h4>
+                <ul class="footer-links">
+                    <li><a href="#lista_pedis" class="link">Squirtle</a></li>
+                    <li><a href="#lista_pedis" class="link">Bulbasaur</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul class="footer-links footer-contact">
+                    <li>hola@pedimon.com</li>
+                    <li>+54 9 11 1234-5678</li>
+                    <li>Tandil, Buenos Aires, AR</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Pedimon. Todos los Pédis reservados.</p>
+        </div>
+    </footer>
+
+    <div class="thanks-modal" id="thanksModal">
+        <div class="thanks-modal-content">
+            <button class="thanks-close" id="thanksClose" aria-label="Cerrar">&times;</button>
+            <img src="pedimon-logo.png" alt="Pedimon" class="thanks-logo">
+            <h3 id="thanksTitle">¡Gracias por tu compra!</h3>
+            <p id="thanksText">Tu Pédi ya está en camino a tu casa.</p>
+        </div>
+    </div>
+
     <script>
         const hamburger = document.querySelector('.hamburger');
         const mainNav = document.querySelector('.main-nav');
@@ -114,6 +162,44 @@
                 hamburger.setAttribute('aria-expanded', String(isOpen));
             });
         }
+
+        const thanksModal = document.getElementById('thanksModal');
+        const thanksClose = document.getElementById('thanksClose');
+        const thanksTitle = document.getElementById('thanksTitle');
+        const thanksText = document.getElementById('thanksText');
+        const buyButtons = document.querySelectorAll('.card button');
+        let closeTimeout;
+
+        function openThanksModal(agotado) {
+            if (agotado) {
+                thanksTitle.textContent = 'Ese Pédi está agotado';
+                thanksText.textContent = 'Probá con otro de la lista, seguro encontrás uno igual de bueno.';
+            } else {
+                thanksTitle.textContent = '¡Gracias por tu compra!';
+                thanksText.textContent = 'Tu Pédi ya está en camino a tu casa.';
+            }
+            thanksModal.classList.add('is-open');
+            clearTimeout(closeTimeout);
+            closeTimeout = setTimeout(closeThanksModal, 3500);
+        }
+
+        function closeThanksModal() {
+            thanksModal.classList.remove('is-open');
+            clearTimeout(closeTimeout);
+        }
+
+        buyButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const card = button.closest('.card');
+                const agotado = card && card.querySelector('.agotado') !== null;
+                openThanksModal(agotado);
+            });
+        });
+
+        thanksClose.addEventListener('click', closeThanksModal);
+        thanksModal.addEventListener('click', (e) => {
+            if (e.target === thanksModal) closeThanksModal();
+        });
     </script>
   
 </body>
